@@ -5,6 +5,31 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Telenastro</title>
+<meta name="claude:search" content="Telenastro è un jukebox in italiano con grafica da era spaziale: una TV sferica gialla suona video da YouTube e sotto gira una musicassetta. Si sceglie un brano con i tastini o si aggiunge un link sul lato B.">
+<meta name="description" content="Un jukebox con una piccola TV sferica, una musicassetta che gira e musica da YouTube.">
+<meta name="theme-color" content="#14110f">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Telenastro">
+<meta name="mobile-web-app-capable" content="yes">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Telenastro">
+<meta property="og:description" content="Un jukebox con una piccola TV sferica, una musicassetta che gira e musica da YouTube.">
+<meta property="og:url" content="https://lucasalici.github.io/telenastro/">
+<meta property="og:image" content="https://lucasalici.github.io/telenastro/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Telenastro: una TV sferica gialla e una musicassetta">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Luca Salici">
+<link rel="canonical" href="https://lucasalici.github.io/telenastro/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Telenastro">
+<meta name="twitter:description" content="Un jukebox con una piccola TV sferica, una musicassetta che gira e musica da YouTube.">
+<meta name="twitter:image" content="https://lucasalici.github.io/telenastro/og-image.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Permanent+Marker&family=Space+Mono&display=swap">
 <style>
@@ -251,5 +276,7 @@ const orologio=()=>{const d=new Date();$('ore').textContent=String(d.getHours())
 orologio();setInterval(orologio,5000);
 </script>
 <script src="https://www.youtube.com/iframe_api"></script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+<script data-goatcounter="https://lucasalici.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#14110f"/>
+<g transform="translate(0 0) scale(1.0)"><path d="M335 135L425 48" stroke="#f3e6cf" stroke-width="12" stroke-linecap="round"/><circle cx="428" cy="45" r="20" fill="#f0709a"/>
+<circle cx="256" cy="262" r="178" fill="#fbd500"/><rect x="96" y="150" width="320" height="230" rx="110" fill="#050505" stroke="#f3e6cf" stroke-width="6"/>
+<clipPath id="c"><path d="M150 195Q256 172 362 195Q380 265 362 335Q256 358 150 335Q132 265 150 195Z"/></clipPath><g clip-path="url(#c)"><rect x="136" y="180" width="41" height="170" fill="#d9d6cf"/><rect x="176" y="180" width="41" height="170" fill="#3cc8d8"/><rect x="216" y="180" width="41" height="170" fill="#4f9d45"/><rect x="256" y="180" width="41" height="170" fill="#f0709a"/><rect x="296" y="180" width="41" height="170" fill="#e8432c"/><rect x="336" y="180" width="41" height="170" fill="#3c5be8"/></g>
+<rect x="166" y="420" width="180" height="52" rx="14" fill="#fbd500"/><circle cx="212" cy="446" r="13" fill="#14110f"/><circle cx="300" cy="446" r="13" fill="#14110f"/></g></svg>
