@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Telenastro</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#17121f;color:#f4ead5;font:15px/1.4 ui-monospace,Menlo,monospace;padding:14px}
+main{max-width:460px;margin:auto}
+h1{font-size:18px;letter-spacing:.3em;text-align:center;color:#ffb454;margin-bottom:10px}
+.tv{background:linear-gradient(#8a5a36,#5a3820);border-radius:26px;padding:14px;box-shadow:inset 0 2px 0 #b98055,0 10px 24px #0008}
+.tubo{background:#0a0a0a;border-radius:18px;padding:12px;border:4px solid #c9b99a}
+/* niente sopra il video: YouTube non ammette sovrapposizioni */
+.schermo{height:230px;background:#111}
+.schermo iframe{width:100%;height:100%;border:0;display:block}
+.manopole{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin-top:10px}
+.manopole i{width:26px;height:26px;border-radius:50%;background:radial-gradient(#eee,#777);box-shadow:0 2px 3px #0007}
+.griglia{flex:1;height:18px;background:repeating-linear-gradient(90deg,#2b1a0e 0 3px,transparent 3px 8px)}
+.cassetta{margin-top:14px;width:100%;display:block}
+.gira{transform-box:fill-box;transform-origin:center;animation:g 2s linear infinite;animation-play-state:paused}
+.suona .gira{animation-play-state:running}
+@keyframes g{to{transform:rotate(360deg)}}
+.tasti{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:10px}
+button{font:inherit;background:linear-gradient(#efe6d2,#b8ad96);color:#222;border:0;border-radius:6px;padding:12px 4px;box-shadow:0 5px 0 #6d6454;cursor:pointer}
+button:active,button.giu{transform:translateY(4px);box-shadow:0 1px 0 #6d6454}
+form{display:flex;gap:6px;margin-top:18px}
+input{flex:1;min-width:0;font:16px ui-monospace,monospace;padding:10px;border-radius:6px;border:2px solid #ffb454;background:#241c30;color:inherit}
+#msg{min-height:1.4em;margin:8px 0;color:#7fe0c3}
+.mobile{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-bottom:10px}
+.mobile .tv{grid-column:1/-1;grid-row:3}
+.pezzo{grid-column:span 2;min-width:0;min-height:58px;font-size:11px;line-height:1.25;padding:6px 4px;border-top:12px solid var(--c)}
+.pezzo small{display:block;opacity:.65}
+.pezzo.ora{background:#ffb454}
+@media(min-width:760px){
+ main{max-width:760px}
+ .mobile{grid-template-columns:130px 1fr 1fr 130px;grid-template-rows:auto 1fr 1fr}
+ .mobile .tv{grid-column:2/4;grid-row:2/4}
+ .pezzo{grid-column:auto}
+ .pezzo:nth-of-type(1){grid-area:1/2}.pezzo:nth-of-type(2){grid-area:1/3}
+ .pezzo:nth-of-type(3){grid-area:2/1}.pezzo:nth-of-type(4){grid-area:3/1}
+ .pezzo:nth-of-type(5){grid-area:2/4}.pezzo:nth-of-type(6){grid-area:3/4}
+ .cassetta,.tasti,form,#msg,ol{max-width:460px;margin-left:auto;margin-right:auto}
+}
+ol{padding-left:2em}
+li{padding:6px 0;border-bottom:1px dashed #fff3;cursor:pointer}
+li.ora{color:#ffb454}
+li b{float:right;padding:0 8px;font-weight:400;opacity:.6}
+</style>
+</head>
+<body>
+<main>
+<h1>TELENASTRO</h1>
+<div class="mobile" id="mobile">
+<div class="tv">
+  <div class="tubo"><div class="schermo"><div id="player"></div></div></div>
+  <div class="manopole"><span class="griglia"></span><i></i><i></i></div>
+</div>
+</div>
+
+<svg class="cassetta" id="cassetta" viewBox="0 0 400 250" role="img" aria-label="Musicassetta">
+  <rect x="4" y="4" width="392" height="242" rx="16" fill="#2b2b30" stroke="#77737f" stroke-width="3"/>
+  <rect x="24" y="20" width="352" height="172" rx="10" fill="#e8613c"/>
+  <rect x="40" y="30" width="320" height="42" rx="4" fill="#f4ead5"/>
+  <text id="etichetta" x="52" y="57" font-size="17" fill="#222" font-family="Bradley Hand,Comic Sans MS,cursive">Incolla un link qui sotto</text>
+  <rect x="70" y="92" width="260" height="78" rx="39" fill="#15131a"/>
+  <clipPath id="f"><rect x="70" y="92" width="260" height="78" rx="39"/></clipPath>
+  <g clip-path="url(#f)"><circle id="sx" cx="115" cy="131" r="55" fill="#6b3f2a"/><circle id="dx" cx="285" cy="131" r="24" fill="#6b3f2a"/></g>
+  <g class="gira"><circle cx="115" cy="131" r="22" fill="#eee"/><circle cx="115" cy="131" r="15" fill="none" stroke="#15131a" stroke-width="9" stroke-dasharray="7 8.7"/></g>
+  <g class="gira"><circle cx="285" cy="131" r="22" fill="#eee"/><circle cx="285" cy="131" r="15" fill="none" stroke="#15131a" stroke-width="9" stroke-dasharray="7 8.7"/></g>
+  <text id="lato" x="40" y="186" font-size="18" font-weight="700" fill="#222">LATO A</text>
+  <path d="M95 246 L112 204 H288 L305 246Z" fill="#45434c"/>
+  <circle cx="135" cy="228" r="7" fill="#15131a"/><circle cx="265" cy="228" r="7" fill="#15131a"/>
+</svg>
+
+<div class="tasti">
+  <button id="prec" aria-label="Precedente">⏮</button>
+  <button id="play" aria-label="Play">▶</button>
+  <button id="stop" aria-label="Stop">■</button>
+  <button id="succ" aria-label="Successivo">⏭</button>
+  <button id="gira" aria-label="Gira la cassetta">A/B</button>
+</div>
+
+<form id="aggiungi">
+  <input id="link" placeholder="Link YouTube" aria-label="Link YouTube">
+  <button>Inserisci</button>
+</form>
+<p id="msg" role="status"></p>
+<ol id="lista"></ol>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const CHIAVE='musicassetta-tv';
+// Lato A: la tua selezione fissa (id YouTube, titolo). Lato B: i link aggiunti da chi usa la pagina.
+const SCELTA=[
+  ['aGSKrC7dGcY','Depeche Mode','Enjoy the Silence','#e8613c'],
+  ['_2Oq1dOQ-DE','Somerville · Bronski Beat','Smalltown Boy (1991 Remix)','#3c9be8'],
+  ['qeMFqkcPYcg','Eurythmics','Sweet Dreams','#4f9d45'],
+  ['9GMjH1nR0ds','New Order','Blue Monday 88','#d9a520'],
+  ['djV11Xbc914','a-ha','Take On Me','#8a5cd1'],
+  ['W8r-tXRLazs','The Buggles','Video Killed the Radio Star','#d1477a']
+];
+let nastri={A:[],B:[]}, lato='A', n=0, yt, pronto=false;
+try{const s=JSON.parse(localStorage.getItem(CHIAVE));if(s&&s.B)nastri.B=s.B}catch(e){}
+nastri.A=SCELTA.map(([id,a,t])=>({id,titolo:a+' - '+t}));
+const salva=()=>{try{localStorage.setItem(CHIAVE,JSON.stringify(nastri))}catch(e){}};
+const msg=t=>$('msg').textContent=t;
+
+function idVideo(u){
+  const m=u.trim().match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);
+  return m?m[1]:null;
+}
+function disegna(){
+  $('lato').textContent='LATO '+lato;
+  $('lista').replaceChildren(...nastri[lato].map((b,i)=>{
+    const li=document.createElement('li'), x=document.createElement('b');
+    li.textContent=b.titolo||'Brano '+(i+1); li.className=i===n?'ora':'';
+    x.textContent=lato==='B'?'✕':''; x.onclick=e=>{e.stopPropagation();nastri[lato].splice(i,1);if(i<n)n--;salva();disegna()};
+    li.onclick=()=>suona(i); li.append(x); return li;
+  }));
+  document.querySelectorAll('.pezzo').forEach((p,i)=>p.classList.toggle('ora',lato==='A'&&i===n));
+  const b=nastri[lato][n], t=b?(b.titolo||'Brano '+(n+1)):'Incolla un link qui sotto';
+  $('etichetta').textContent=t.length>34?t.slice(0,33)+'…':t;
+}
+function clack(){
+  try{
+    const c=clack.c||(clack.c=new AudioContext()), buf=c.createBuffer(1,c.sampleRate*.05,c.sampleRate), d=buf.getChannelData(0);
+    for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,6);
+    const s=c.createBufferSource();s.buffer=buf;s.connect(c.destination);s.start();
+  }catch(e){}
+}
+function suona(i){
+  const l=nastri[lato];
+  if(!l.length)return msg('Questo lato è vuoto: inserisci un link.');
+  if(!pronto)return msg('Il player si sta caricando…');
+  n=(i+l.length)%l.length; yt.loadVideoById(l[n].id); disegna();
+}
+SCELTA.forEach(([id,a,t,c],i)=>{
+  const p=document.createElement('button'), s=document.createElement('small');
+  p.type='button'; p.className='pezzo'; p.style.setProperty('--c',c);
+  s.textContent=a; p.append(s,t);
+  p.onclick=()=>{clack();lato='A';suona(i)};
+  $('mobile').append(p);
+});
+$('aggiungi').onsubmit=e=>{
+  e.preventDefault();
+  const id=idVideo($('link').value);
+  if(!id)return msg('Link non riconosciuto.');
+  lato='B'; nastri.B.push({id}); $('link').value=''; salva(); clack(); msg('Registrato sul lato '+lato+'.');
+  if(nastri[lato].length===1)suona(0);else disegna();
+};
+document.querySelectorAll('.tasti button').forEach(b=>b.addEventListener('click',clack));
+$('play').onclick=()=>{
+  if(!pronto||!nastri[lato].length)return suona(n);
+  const s=yt.getPlayerState();
+  if(s===1)yt.pauseVideo();
+  else if(s===2)yt.playVideo();
+  else suona(n);
+};
+$('stop').onclick=()=>pronto&&yt.stopVideo();
+$('prec').onclick=()=>suona(n-1);
+$('succ').onclick=()=>suona(n+1);
+$('gira').onclick=()=>{pronto&&yt.stopVideo();lato=lato==='A'?'B':'A';n=0;disegna();msg('Cassetta girata.')};
+
+function onYouTubeIframeAPIReady(){
+  yt=new YT.Player('player',{host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',playerVars:{playsinline:1,rel:0},events:{
+    onReady:()=>pronto=true,
+    onStateChange:e=>{
+      const suonando=e.data===1;
+      $('cassetta').classList.toggle('suona',suonando);
+      $('play').classList.toggle('giu',suonando);
+      $('play').textContent=suonando?'⏸':'▶';
+      const b=nastri[lato][n], v=yt.getVideoData();
+      if(suonando&&lato==='B'&&b&&v.video_id===b.id&&v.title){b.titolo=v.title;salva();disegna();msg('')}
+      if(e.data===0&&n<nastri[lato].length-1)suona(n+1);
+    },
+    onError:e=>msg(e.data===153?'YouTube vuole la pagina online (https), non aperta come file.':'Questo video non si può riprodurre fuori da YouTube (errore '+e.data+').')
+  }});
+}
+setInterval(()=>{
+  const d=pronto&&yt.getDuration?yt.getDuration():0, p=d?yt.getCurrentTime()/d:0;
+  $('sx').setAttribute('r',55-31*p); $('dx').setAttribute('r',24+31*p);
+},500);
+disegna();
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>
