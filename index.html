@@ -97,32 +97,33 @@ li b{float:right;padding:0 8px;font-weight:400}
 body{padding:0 12px 40px}
 #scena{height:100vh;height:100svh;min-height:590px;display:flex;flex-direction:column;gap:8px;padding:8px 0 12px}
 #scena h1{font-size:clamp(26px,min(9vw,5.5svh),48px);margin:0}
-#scena .mobile{gap:8px 7px;flex:none}
-#scena .pezzo{min-height:0;height:clamp(44px,7svh,66px);flex-direction:row;gap:3px;padding:3px}
-#scena .pezzo::before{width:7px;height:7px}
-#scena .pezzo span{height:100%;overflow:hidden;font-size:9.5px;line-height:1.15;padding:1px}
-#scena .pezzo small{font-size:7.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#scena .tv{margin-top:6px;--h:clamp(236px,37svh,370px)}
-#scena .sfera{aspect-ratio:auto;height:var(--h);width:min(100%,calc(var(--h) * 1.36));max-width:none}
-#scena .visiera{top:5%;bottom:5%;left:2.5%;right:2.5%;border-radius:34% / 42%}
-#scena .schermo{width:max(200px,72%);height:max(200px,76%)}
-#scena .antenna{top:-4%;height:22%;right:9%}
-#scena .base{margin-top:-7px;padding:4px;max-width:240px}
-#scena .plancia{padding:2px 12px}
-#scena .pomello{width:18px;height:18px}
-#scena .palette{font-size:14px}
-#scena .palette b{padding:2px 5px}
+#scena .mobile{grid-template-columns:repeat(6,1fr);gap:12px 5px;flex:none}
+#scena .pezzo{grid-column:auto;min-height:0;height:50px;gap:2px;padding:3px 2px;border-radius:9px;box-shadow:0 4px 0 var(--ink)}
+#scena .pezzo::before{display:none}
+#scena .pezzo small{font:400 15px/1 'Archivo Black',sans-serif;color:var(--ink)}
+#scena .pezzo span{width:100%;flex:1;overflow:hidden;border-radius:5px;font-size:8px;line-height:1.1;padding:1px}
+#scena .pezzo:active,#scena .pezzo.ora{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+#scena .pezzo.ora{background:var(--rosa)}
+/* la TV torna una sfera */
+#scena .tv{grid-row:2;margin-top:4px;--h:clamp(270px,47svh,370px)}
+#scena .sfera{width:min(100%,var(--h));max-width:none}
+#scena .antenna{top:-5%;height:24%;right:11%}
+#scena .base{margin-top:-12px;padding:5px;max-width:250px}
+#scena .plancia{padding:3px 12px}
+#scena .pomello{width:20px;height:20px}
+#scena .palette{font-size:16px}
+#scena .palette b{padding:3px 5px}
 #scena .cassetta{flex:1 1 0;min-height:0;height:0;margin:2px 0;max-width:none;overflow:visible}
 #scena .tasti{margin:0;flex:none;width:100%}
 #scena .tasti button{padding:8px 4px}
 @media(min-width:760px){
- main{max-width:940px}
+ main{max-width:860px}
  #scena .tasti{align-self:center;max-width:460px}
- #scena .mobile{grid-template-columns:150px 1fr 150px;grid-template-rows:repeat(3,1fr);gap:12px 18px}
- #scena .tv{grid-area:1/2/4/3;margin:14px 0 0;--h:clamp(250px,46svh,430px)}
- #scena .pezzo{width:100%;height:72px;align-self:center}
+ #scena .mobile{grid-template-columns:110px 1fr 110px;grid-template-rows:repeat(3,1fr);gap:12px 24px}
+ #scena .tv{grid-area:1/2/4/3;margin:10px 0 0;--h:clamp(280px,53svh,450px)}
+ #scena .pezzo{width:100%;height:76px;align-self:center}
+ #scena .pezzo small{font-size:20px}
  #scena .pezzo span{font-size:11px}
- #scena .pezzo small{font-size:9px}
  #scena .pezzo:nth-of-type(1){grid-area:1/1}#scena .pezzo:nth-of-type(2){grid-area:2/1}#scena .pezzo:nth-of-type(3){grid-area:3/1}
  #scena .pezzo:nth-of-type(4){grid-area:1/3}#scena .pezzo:nth-of-type(5){grid-area:2/3}#scena .pezzo:nth-of-type(6){grid-area:3/3}
 }
@@ -236,9 +237,10 @@ function suona(i){
   n=(i+l.length)%l.length; $('spento').hidden=true; yt.loadVideoById(l[n].id); disegna();
 }
 SCELTA.forEach(([id,a,t,c],i)=>{
-  const p=document.createElement('button'), s=document.createElement('small');
-  p.type='button'; p.className='pezzo'; const q=document.createElement('span'); p.style.setProperty('--c',c);
-  s.textContent=a; q.append(s,t.replace(' (1991 Remix)','')); p.append(q); p.title=a+' - '+t;
+  const p=document.createElement('button'), s=document.createElement('small'), q=document.createElement('span');
+  p.type='button'; p.className='pezzo'; s.textContent=i+1;
+  q.textContent=['Enjoy the Silence','Smalltown Boy','Sweet Dreams','Blue Monday','Take On Me','Video Star'][i];
+  p.append(s,q); p.title=a+' - '+t; p.setAttribute('aria-label',p.title);
   p.onclick=()=>{clack();lato='A';suona(i)};
   $('mobile').append(p);
 });
