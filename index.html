@@ -51,9 +51,13 @@ h1{font:clamp(30px,11vw,52px)/1 'Archivo Black',Impact,sans-serif;text-align:cen
 .sfera{position:relative;width:100%;max-width:370px;aspect-ratio:1;margin:auto;border-radius:50%;background:radial-gradient(circle at 34% 24%,#fff3a0,var(--giallo) 45%,#c99c00 100%);box-shadow:inset -10px -14px 30px #0002}
 .antenna{z-index:2;position:absolute;right:13%;top:-9%;width:4px;height:27%;background:linear-gradient(90deg,#eee,#777);transform:rotate(38deg);border-radius:2px}
 .antenna::before{content:"";position:absolute;top:-6px;left:-4px;width:12px;height:11px;border-radius:4px;background:var(--giallo);border:1px solid #888}
-.visiera{position:absolute;left:2.5%;right:2.5%;top:12%;bottom:11%;border-radius:36% / 40%;background:linear-gradient(150deg,#3a3a3d,#050506 35%)}
+.visiera{position:absolute;left:2.5%;right:2.5%;top:12%;bottom:11%;border-radius:36% / 40%;background:linear-gradient(150deg,#3a3a3d,#050506 20%)}
 /* niente sopra il video: YouTube non ammette sovrapposizioni */
-.schermo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(200px,70%);height:max(200px,54%);background:#2a2a2c;z-index:1}
+.schermo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(200px,70%);height:max(200px,54%);background:#050506;z-index:1;clip-path:url(#curvo)}
+/* vetro bombato sopra il video: sfuma i bordi nella visiera (i clic passano sotto) */
+.schermo::after{content:"";position:absolute;inset:-1px;pointer-events:none;z-index:2;border-radius:10%/12%;
+ background:radial-gradient(ellipse 60% 30% at 32% 14%,#ffffff1c,transparent 70%),repeating-linear-gradient(transparent 0 2px,#0000002e 2px 3px),radial-gradient(ellipse at center,transparent 58%,#050506b0 82%,#050506 100%);
+ box-shadow:inset 0 0 22px 12px #050506}
 .spento{position:absolute;inset:0;width:100%;height:100%;border-radius:12%/14%;background:#111}
 .spento[hidden]{display:none}
 .schermo iframe{width:100%;height:100%;border:0;display:block}
@@ -96,6 +100,7 @@ li b{float:right;padding:0 8px;font-weight:400}
 <h1>TELENASTRO</h1>
 <div class="mobile" id="mobile">
 <div class="tv">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="curvo" clipPathUnits="objectBoundingBox"><path d="M.07 .06Q.5 -.035 .93 .06Q.975 .075 .98 .12Q1.025 .5 .98 .88Q.975 .925 .93 .94Q.5 1.035 .07 .94Q.025 .925 .02 .88Q-.025 .5 .02 .12Q.025 .075 .07 .06Z"/></clipPath></svg>
   <div class="sfera">
     <span class="antenna"></span>
     <div class="visiera"></div>
