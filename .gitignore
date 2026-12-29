@@ -1,0 +1,4 @@
+3d/node_modules/
+3d/*.png
+3d/card.jpg
+__pycache__/
