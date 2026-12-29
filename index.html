@@ -13,14 +13,14 @@
 body{background:var(--carta) radial-gradient(#14110f1f 1px,transparent 1.4px) 0 0/7px 7px;color:var(--ink);font:14px/1.4 'Space Mono',ui-monospace,monospace;padding:14px 14px 40px;overflow-x:hidden}
 main{max-width:460px;margin:auto}
 h1{font:clamp(30px,11vw,52px)/1 'Archivo Black',Impact,sans-serif;text-align:center;text-shadow:3px 3px 0 var(--giallo),6px 6px 0 var(--rosa);margin:4px 0 16px}
-/* scaffale: tante cassettine */
+/* tastini della selezione, stessi materiali della TV */
 .mobile{display:grid;grid-template-columns:repeat(6,1fr);gap:10px 8px}
-.pezzo{grid-column:span 2;min-width:0;aspect-ratio:1.45;position:relative;padding:5px 5px 17px;background:var(--ink);border:0;border-radius:7px;box-shadow:3px 3px 0 #0004;cursor:pointer;transform:rotate(-2deg);transition:transform .15s}
-.pezzo:nth-of-type(even){transform:rotate(2deg)}
-.pezzo span{display:flex;flex-direction:column;justify-content:center;height:100%;overflow:hidden;border-radius:4px;background:linear-gradient(var(--crema) 68%,var(--c) 68%);font:10px/1.1 'Permanent Marker',cursive;color:var(--ink);padding:2px 3px 8px}
-.pezzo small{font:8px/1.3 'Space Mono',monospace;opacity:.7;display:block}
-.pezzo::after{content:"";position:absolute;left:24%;right:24%;bottom:4px;height:9px;background:radial-gradient(circle 3px,var(--crema) 90%,transparent) 0 0/50% 100%}
-.pezzo.ora{transform:scale(1.08);box-shadow:0 0 0 4px var(--giallo),3px 6px 0 #0005}
+.pezzo{grid-column:span 2;min-width:0;min-height:66px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px;background:var(--giallo);border:2px solid var(--ink);border-radius:12px;box-shadow:0 5px 0 var(--ink);cursor:pointer}
+.pezzo::before{content:"";width:9px;height:9px;flex:none;border-radius:50%;background:#5b4a10;border:1.5px solid var(--ink)}
+.pezzo span{flex:1;width:100%;display:flex;flex-direction:column;justify-content:center;background:var(--ink);color:var(--crema);border-radius:7px;font:700 10px/1.25 'Space Mono',monospace;padding:4px 2px}
+.pezzo small{display:block;font:400 8px/1.3 'Space Mono',monospace;color:var(--giallo)}
+.pezzo:active,.pezzo.ora{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.pezzo.ora::before{background:#ff3b1f;box-shadow:0 0 8px 2px #ff3b1f}
 /* TV sferica */
 .tv{grid-column:1/-1;grid-row:3;margin-top:34px;position:relative}
 .sfera{position:relative;width:100%;max-width:370px;aspect-ratio:1;margin:auto;border-radius:50%;background:radial-gradient(circle at 34% 24%,#fff3a0,var(--giallo) 45%,#c99c00 100%);box-shadow:inset -10px -14px 30px #0002}
@@ -29,6 +29,8 @@ h1{font:clamp(30px,11vw,52px)/1 'Archivo Black',Impact,sans-serif;text-align:cen
 .visiera{position:absolute;left:2.5%;right:2.5%;top:12%;bottom:11%;border-radius:36% / 40%;background:linear-gradient(150deg,#3a3a3d,#050506 35%)}
 /* niente sopra il video: YouTube non ammette sovrapposizioni */
 .schermo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(200px,70%);height:max(200px,54%);background:#2a2a2c;z-index:1}
+.spento{position:absolute;inset:0;width:100%;height:100%;border-radius:12%/14%;background:#111}
+.spento[hidden]{display:none}
 .schermo iframe{width:100%;height:100%;border:0;display:block}
 .base{position:relative;width:82%;max-width:300px;margin:-12px auto 0;background:var(--giallo);border-radius:6px 6px 10px 10px;padding:8px;box-shadow:0 8px 0 #0003}
 .plancia{display:flex;align-items:center;justify-content:space-between;background:var(--ink);color:var(--crema);border-radius:4px;padding:7px 14px;font-size:9px;text-align:center}
@@ -72,7 +74,7 @@ li b{float:right;padding:0 8px;font-weight:400}
   <div class="sfera">
     <span class="antenna"></span>
     <div class="visiera"></div>
-    <div class="schermo"><div id="player"></div></div>
+    <div class="schermo"><div id="player"></div><canvas class="spento" id="spento" width="240" height="200" aria-hidden="true"></canvas></div>
   </div>
   <div class="base"><div class="plancia" aria-hidden="true"><i class="pomello"></i><div class="palette"><b id="ore">00</b><b id="min">00</b></div><i class="pomello"></i></div></div>
 </div>
@@ -164,7 +166,7 @@ function suona(i){
   const l=nastri[lato];
   if(!l.length)return msg('Questo lato è vuoto: inserisci un link.');
   if(!pronto)return msg('Il player si sta caricando…');
-  n=(i+l.length)%l.length; yt.loadVideoById(l[n].id); disegna();
+  n=(i+l.length)%l.length; $('spento').hidden=true; yt.loadVideoById(l[n].id); disegna();
 }
 SCELTA.forEach(([id,a,t,c],i)=>{
   const p=document.createElement('button'), s=document.createElement('small');
@@ -188,16 +190,17 @@ $('play').onclick=()=>{
   else if(s===2)yt.playVideo();
   else suona(n);
 };
-$('stop').onclick=()=>pronto&&yt.stopVideo();
+$('stop').onclick=()=>{if(pronto){yt.stopVideo();$('spento').hidden=false}};
 $('prec').onclick=()=>suona(n-1);
 $('succ').onclick=()=>suona(n+1);
-$('gira').onclick=()=>{pronto&&yt.stopVideo();lato=lato==='A'?'B':'A';n=0;disegna();msg('Cassetta girata.')};
+$('gira').onclick=()=>{pronto&&yt.stopVideo();$('spento').hidden=false;lato=lato==='A'?'B':'A';n=0;disegna();msg('Cassetta girata.')};
 
 function onYouTubeIframeAPIReady(){
   yt=new YT.Player('player',{host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',playerVars:{playsinline:1,rel:0},events:{
     onReady:()=>pronto=true,
     onStateChange:e=>{
       const suonando=e.data===1;
+      if(suonando)$('spento').hidden=true;
       $('cassetta').classList.toggle('suona',suonando);
       $('play').classList.toggle('giu',suonando);
       $('play').textContent=suonando?'⏸':'▶';
@@ -213,6 +216,37 @@ setInterval(()=>{
   $('sx').setAttribute('r',55-31*p); $('dx').setAttribute('r',24+31*p);
 },500);
 disegna();
+(()=>{
+  const cv=$('spento'), g=cv.getContext('2d'), W=cv.width, H=cv.height;
+  const src=document.createElement('canvas'); src.width=W; src.height=H;
+  const q=src.getContext('2d');
+  ['#d9d6cf','#fbd500','#3cc8d8','#4f9d45','#f0709a','#e8432c','#3c5be8'].forEach((c,i)=>{q.fillStyle=c;q.fillRect(i*W/7,0,W/7+1,H)});
+  q.strokeStyle='#14110f';q.lineWidth=2;
+  for(let x=0;x<=W;x+=30){q.beginPath();q.moveTo(x,0);q.lineTo(x,H);q.stroke()}
+  for(let y=10;y<=H;y+=30){q.beginPath();q.moveTo(0,y);q.lineTo(W,y);q.stroke()}
+  q.fillStyle='#14110f';q.fillRect(34,78,172,44);q.fillStyle='#fbd500';q.font='bold 22px monospace';q.textAlign='center';q.fillText('TELENASTRO',120,108);
+  const base=q.getImageData(0,0,W,H).data, out=g.createImageData(W,H), mappa=new Int32Array(W*H);
+  // deformazione a barile: per ogni punto dello schermo, da dove leggere il monoscopio
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const u=x/W*2-1, v=y/H*2-1, sx=u*(1+.12*v*v), sy=v*(1+.16*u*u);
+    mappa[y*W+x]=Math.abs(sx)>1||Math.abs(sy)>1?-1:((sy+1)/2*(H-1)|0)*W+((sx+1)/2*(W-1)|0);
+  }
+  let t=0;
+  const quadro=()=>{
+    if(cv.hidden)return;
+    const d=out.data; t+=3;
+    for(let i=0;i<W*H;i++){
+      const j=mappa[i], y=i/W|0, x=i%W, o=i*4; d[o+3]=255;
+      if(j<0){d[o]=d[o+1]=d[o+2]=8;continue}
+      const u=x/W*2-1, v=y/H*2-1;
+      const k=(y%3?1:.62)*(1-.28*(u*u+v*v))*(((y+H-t%H)%H)<14?1.25:1), r=(Math.random()-.5)*40;
+      for(let c=0;c<3;c++)d[o+c]=base[j*4+c]*k+r;
+    }
+    g.putImageData(out,0,0);
+  };
+  quadro();
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(quadro,90);
+})();
 const orologio=()=>{const d=new Date();$('ore').textContent=String(d.getHours()).padStart(2,'0');$('min').textContent=String(d.getMinutes()).padStart(2,'0')};
 orologio();setInterval(orologio,5000);
 </script>
