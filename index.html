@@ -7,7 +7,7 @@
 <title>Telenastro</title>
 <meta name="claude:search" content="Telenastro è un jukebox in italiano con grafica da era spaziale: una TV sferica gialla suona video da YouTube e sotto gira una musicassetta. Si sceglie un brano con i tastini o si aggiunge un link sul lato B.">
 <meta name="description" content="Un jukebox con una piccola TV sferica, una musicassetta che gira e musica da YouTube.">
-<meta name="theme-color" content="#14110f">
+<meta name="theme-color" content="#f3e6cf">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -31,7 +31,7 @@
 <meta name="twitter:description" content="Un jukebox con una piccola TV sferica, una musicassetta che gira e musica da YouTube.">
 <meta name="twitter:image" content="https://lucasalici.github.io/telenastro/og-image.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Permanent+Marker&family=Space+Mono&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@600&family=Permanent+Marker&family=Space+Mono&display=swap">
 <style>
 :root{--ink:#14110f;--carta:#f3e6cf;--giallo:#fbd500;--rosa:#f0709a;--viola:#7175ad;--crema:#f4efd9}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -127,6 +127,47 @@ body{padding:0 12px 40px}
  #scena .pezzo:nth-of-type(1){grid-area:1/1}#scena .pezzo:nth-of-type(2){grid-area:2/1}#scena .pezzo:nth-of-type(3){grid-area:3/1}
  #scena .pezzo:nth-of-type(4){grid-area:1/3}#scena .pezzo:nth-of-type(5){grid-area:2/3}#scena .pezzo:nth-of-type(6){grid-area:3/3}
 }
+/* revisione */
+button,input{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #1f4fd8;outline-offset:3px}
+#scena .pezzo{height:54px}
+#scena .pezzo span{font:600 12.5px/1 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.01em}
+#scena .schermo{width:max(200px,80%)}
+#scena .antenna{top:-2%;height:20%;right:12%}
+#scena .cassetta{max-height:320px}
+#scena{justify-content:space-between}
+#scena .tasti button{display:grid;place-items:center;height:46px;padding:0;color:var(--ink)}
+.tasti svg{width:22px;height:22px;fill:currentColor}
+form{margin-top:16px}
+form button{padding:11px 14px;background:var(--giallo)}
+input{background:#fffaf0}
+input::placeholder{color:#6b5f50;opacity:1}
+#msg:empty{display:none}
+ol{list-style:none;padding:0;margin-top:14px;counter-reset:n}
+li{display:flex;align-items:center;padding:0;counter-increment:n;border-bottom:2px dotted #0004}
+li::before{content:counter(n);width:30px;text-align:center;font:400 14px 'Archivo Black',sans-serif}
+.voce,.via{background:none;border:0;color:inherit;font:14px/1.3 'Space Mono',monospace;min-height:46px;cursor:pointer}
+.voce{flex:1;min-width:0;text-align:left;padding:8px 0}
+.via{width:46px;font-size:22px}
+li.ora{background:var(--rosa)}
+@media(min-width:760px){
+ #scena{justify-content:center;gap:12px}
+ #scena .pezzo{height:80px}
+ #scena .pezzo span{font-size:17px}
+}
+/* telefono in orizzontale: TV a sinistra, cassetta e comandi a destra */
+@media(orientation:landscape) and (max-height:520px){
+ main{max-width:900px}
+ #scena{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;gap:8px 22px;min-height:340px}
+ #scena .mobile{grid-area:1/1/3/2;grid-template-columns:repeat(6,1fr);grid-template-rows:auto 1fr;gap:8px 5px;align-self:center}
+ #scena .mobile .pezzo:nth-of-type(n){grid-area:auto;height:48px}
+ #scena .pezzo small{font-size:12px}
+ #scena .pezzo span{font-size:11.5px;line-height:.95}
+ #scena .sfera{aspect-ratio:auto;height:var(--h);width:min(100%,calc(var(--h) * 1.2))}
+ #scena .mobile .tv{grid-area:2/1/3/-1;margin:0;--h:clamp(226px,64svh,330px)}
+ #scena .cassetta{grid-area:1/2;height:100%;max-height:none}
+ #scena .tasti{grid-area:2/2;max-width:none}
+}
 #scena h1.nascosto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>
 </head>
@@ -154,8 +195,7 @@ body{padding:0 12px 40px}
   <rect x="6" y="14" width="388" height="236" rx="14" fill="#1d1b1a" stroke="#6b6764" stroke-width="3"/>
   <rect x="26" y="30" width="348" height="164" rx="7" fill="#d9d6cf"/>
   <rect id="fascia" x="26" y="30" width="348" height="50" rx="7" fill="#fbd500"/>
-  <text x="38" y="64" font-size="19" font-family="Permanent Marker,cursive" fill="#14110f">To:</text>
-  <text id="etichetta" x="74" y="63" font-size="14" font-family="Permanent Marker,cursive" fill="#14110f">Scegli un pezzo</text>
+  <text id="etichetta" x="38" y="62" font-size="20" font-family="Permanent Marker,cursive" fill="#14110f">Scegli un pezzo</text>
   <path d="M30 96h40M30 104h40M30 112h40M330 96h40M330 104h40M330 112h40" stroke="#14110f" stroke-width="2"/>
   <rect x="72" y="90" width="256" height="72" rx="10" fill="#14110f"/>
   <clipPath id="f"><rect x="72" y="90" width="256" height="72" rx="10"/></clipPath>
@@ -163,8 +203,8 @@ body{padding:0 12px 40px}
   <rect x="160" y="103" width="80" height="46" rx="4" fill="#3b3836"/><path d="M168 126h64M176 119v14M188 122v8M200 116v20M212 122v8M224 119v14" stroke="#d9d6cf" stroke-width="1.5"/>
   <g class="gira"><circle cx="118" cy="126" r="24" fill="#f4efd9"/><circle cx="118" cy="126" r="15" fill="#fbd500"/><circle cx="118" cy="126" r="16" fill="none" stroke="#14110f" stroke-width="6" stroke-dasharray="5 11.7"/></g>
   <g class="gira"><circle cx="282" cy="126" r="24" fill="#f4efd9"/><circle cx="282" cy="126" r="15" fill="#fbd500"/><circle cx="282" cy="126" r="16" fill="none" stroke="#14110f" stroke-width="6" stroke-dasharray="5 11.7"/></g>
-  <rect x="110" y="168" width="264" height="22" fill="#14110f"/>
-  <text x="242" y="184" text-anchor="middle" font-size="14" font-family="Permanent Marker,cursive" fill="#fbd500">un mixtape per te</text>
+  <rect x="110" y="167" width="256" height="22" rx="3" fill="#14110f"/>
+  <text id="striscia" x="238" y="183" text-anchor="middle" font-size="15" font-family="Permanent Marker,cursive" fill="#fbd500">un mixtape per te</text>
   <text id="lato" x="36" y="186" font-size="18" font-family="Permanent Marker,cursive" fill="#14110f">LATO A</text>
   <path d="M86 250L102 204H298L314 250Z" fill="#48443f" stroke="#8a8580" stroke-width="2"/>
   <g fill="#0b0a09"><circle cx="128" cy="234" r="7"/><circle cx="160" cy="226" r="6"/><circle cx="240" cy="226" r="6"/><circle cx="272" cy="234" r="7"/></g>
@@ -172,10 +212,10 @@ body{padding:0 12px 40px}
 </svg>
 
 <div class="tasti">
-  <button id="prec" aria-label="Precedente">⏮</button>
-  <button id="play" aria-label="Play">▶</button>
-  <button id="stop" aria-label="Stop">■</button>
-  <button id="succ" aria-label="Successivo">⏭</button>
+  <button id="prec" aria-label="Precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+  <button id="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4l13 8-13 8z"/></svg></button>
+  <button id="stop" aria-label="Stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5z"/></svg></button>
+  <button id="succ" aria-label="Successivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h3v14h-3zM4 5v14l11-7z"/></svg></button>
   <button id="gira" aria-label="Gira la cassetta">A/B</button>
 </div>
 
@@ -183,10 +223,10 @@ body{padding:0 12px 40px}
 
 <form id="aggiungi">
   <input id="link" placeholder="Link YouTube" aria-label="Link YouTube">
-  <button>Inserisci</button>
+  <button>Aggiungi</button>
 </form>
 <p id="msg" role="status"></p>
-<ol id="lista"></ol>
+<ol id="lista" aria-label="Scaletta"></ol>
 </main>
 
 <script>
@@ -201,11 +241,13 @@ const SCELTA=[
   ['djV11Xbc914','a-ha','Take On Me','#8a5cd1'],
   ['W8r-tXRLazs','The Buggles','Video Killed the Radio Star','#d1477a']
 ];
-let nastri={A:[],B:[]}, lato='A', n=0, yt, pronto=false;
+let nastri={A:[],B:[]}, lato='A', n=0, scelto=false, yt, pronto=false;
 try{const s=JSON.parse(localStorage.getItem(CHIAVE));if(s&&s.B)nastri.B=s.B}catch(e){}
 nastri.A=SCELTA.map(([id,a,t])=>({id,titolo:a+' - '+t}));
 const salva=()=>{try{localStorage.setItem(CHIAVE,JSON.stringify(nastri))}catch(e){}};
-const msg=t=>$('msg').textContent=t;
+// i messaggi compaiono anche sulla striscia della cassetta, sempre in vista
+const stringi=(el,px,max)=>{el.setAttribute('font-size',px);const w=el.getComputedTextLength();if(w>max)el.setAttribute('font-size',Math.max(11,px*max/w))};
+const msg=(t,breve)=>{$('msg').textContent=t;$('striscia').textContent=breve||t||'un mixtape per te';stringi($('striscia'),15,244)};
 
 function idVideo(u){
   const m=u.trim().match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);
@@ -214,14 +256,17 @@ function idVideo(u){
 function disegna(){
   $('lato').textContent='LATO '+lato; $('fascia').setAttribute('fill',lato==='A'?'#fbd500':'#f0709a');
   $('lista').replaceChildren(...nastri[lato].map((b,i)=>{
-    const li=document.createElement('li'), x=document.createElement('b');
-    li.textContent=b.titolo||'Brano '+(i+1); li.className=i===n?'ora':'';
-    x.textContent=lato==='B'?'✕':''; x.onclick=e=>{e.stopPropagation();nastri[lato].splice(i,1);if(i<n)n--;salva();disegna()};
-    li.onclick=()=>suona(i); li.append(x); return li;
+    const li=document.createElement('li'), v=document.createElement('button');
+    v.type='button'; v.className='voce'; v.textContent=b.titolo||'Brano '+(i+1); v.onclick=()=>{clack();suona(i)};
+    if(scelto&&i===n){li.className='ora';v.setAttribute('aria-current','true')}
+    li.append(v);
+    if(lato==='B'){const x=document.createElement('button');x.type='button';x.className='via';x.textContent='×';x.setAttribute('aria-label','Togli '+v.textContent);
+      x.onclick=()=>{nastri.B.splice(i,1);if(i<n)n--;else if(i===n)scelto=false;if(n>=nastri.B.length)n=0;salva();disegna()};li.append(x)}
+    return li;
   }));
-  document.querySelectorAll('.pezzo').forEach((p,i)=>p.classList.toggle('ora',lato==='A'&&i===n));
-  const b=nastri[lato][n], t=b?(b.titolo||'Brano '+(n+1)):'Scegli un pezzo';
-  $('etichetta').textContent=t.length>32?t.slice(0,31)+'…':t;
+  document.querySelectorAll('.pezzo').forEach((p,i)=>p.classList.toggle('ora',scelto&&lato==='A'&&i===n));
+  const b=nastri[lato][n], t=!nastri[lato].length?'Lato vuoto: aggiungi un link':scelto&&b?(b.titolo||'Brano '+(n+1)):'Scegli un pezzo';
+  $('etichetta').textContent=t.length>42?t.slice(0,41)+'…':t; stringi($('etichetta'),20,324);
 }
 function clack(){
   try{
@@ -232,9 +277,9 @@ function clack(){
 }
 function suona(i){
   const l=nastri[lato];
-  if(!l.length)return msg('Questo lato è vuoto: inserisci un link.');
+  if(!l.length)return msg('Questo lato è vuoto: incolla un link di YouTube.','incolla un link qui sotto');
   if(!pronto)return msg('Il player si sta caricando…');
-  n=(i+l.length)%l.length; $('spento').hidden=true; yt.loadVideoById(l[n].id); disegna();
+  n=(i+l.length)%l.length; scelto=true; msg(''); $('spento').hidden=true; yt.loadVideoById(l[n].id); disegna();
 }
 SCELTA.forEach(([id,a,t,c],i)=>{
   const p=document.createElement('button'), s=document.createElement('small'), q=document.createElement('span');
@@ -248,8 +293,9 @@ $('aggiungi').onsubmit=e=>{
   e.preventDefault();
   const id=idVideo($('link').value);
   if(!id)return msg('Link non riconosciuto.');
-  lato='B'; nastri.B.push({id}); $('link').value=''; salva(); clack(); msg('Registrato sul lato '+lato+'.');
-  if(nastri[lato].length===1)suona(0);else disegna();
+  const eraA=lato==='A'; lato='B'; nastri.B.push({id}); $('link').value=''; salva(); clack();
+  if(nastri.B.length===1)suona(0);else{if(eraA)n=nastri.B.length-1,scelto=false;disegna()}
+  msg('Registrato sul lato B.');
 };
 document.querySelectorAll('.tasti button').forEach(b=>b.addEventListener('click',clack));
 $('play').onclick=()=>{
@@ -262,7 +308,7 @@ $('play').onclick=()=>{
 $('stop').onclick=()=>{if(pronto){yt.stopVideo();$('spento').hidden=false}};
 $('prec').onclick=()=>suona(n-1);
 $('succ').onclick=()=>suona(n+1);
-$('gira').onclick=()=>{pronto&&yt.stopVideo();$('spento').hidden=false;lato=lato==='A'?'B':'A';n=0;disegna();msg('Cassetta girata.')};
+$('gira').onclick=()=>{pronto&&yt.stopVideo();$('spento').hidden=false;lato=lato==='A'?'B':'A';n=0;scelto=false;disegna();nastri[lato].length?msg('Cassetta girata.'):msg('Lato B vuoto: incolla un link di YouTube.','incolla un link qui sotto')};
 
 function onYouTubeIframeAPIReady(){
   yt=new YT.Player('player',{host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',playerVars:{playsinline:1,rel:0},events:{
@@ -272,12 +318,12 @@ function onYouTubeIframeAPIReady(){
       if(suonando)$('spento').hidden=true;
       $('cassetta').classList.toggle('suona',suonando);
       $('play').classList.toggle('giu',suonando);
-      $('play').textContent=suonando?'⏸':'▶';
+      $('ico').setAttribute('d',suonando?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4l13 8-13 8z');$('play').setAttribute('aria-label',suonando?'Pausa':'Play');
       const b=nastri[lato][n], v=yt.getVideoData();
       if(suonando&&lato==='B'&&b&&v.video_id===b.id&&v.title){b.titolo=v.title;salva();disegna();msg('')}
       if(e.data===0&&n<nastri[lato].length-1)suona(n+1);
     },
-    onError:e=>msg(e.data===153?'YouTube vuole la pagina online (https), non aperta come file.':'Questo video non si può riprodurre fuori da YouTube (errore '+e.data+').')
+    onError:e=>e.data===153?msg('YouTube vuole la pagina online (https), non aperta come file.','apri la pagina online'):msg('Questo video non si può riprodurre fuori da YouTube (errore '+e.data+').','video bloccato da YouTube')
   }});
 }
 setInterval(()=>{
@@ -285,6 +331,7 @@ setInterval(()=>{
   $('sx').setAttribute('r',55-31*p); $('dx').setAttribute('r',24+31*p);
 },500);
 disegna();
+document.fonts&&document.fonts.ready.then(disegna);
 (()=>{
   const cv=$('spento'), g=cv.getContext('2d'), W=cv.width, H=cv.height;
   const src=document.createElement('canvas'); src.width=W; src.height=H;
