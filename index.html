@@ -11,6 +11,7 @@
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" as="image" href="img/tv.webp">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Telenastro">
 <meta name="mobile-web-app-capable" content="yes">
@@ -33,142 +34,85 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@600&family=Permanent+Marker&family=Space+Mono&display=swap">
 <style>
-:root{--ink:#14110f;--carta:#f3e6cf;--giallo:#fbd500;--rosa:#f0709a;--viola:#7175ad;--crema:#f4efd9}
+:root{--ink:#14110f;--carta:#f3e6cf;--giallo:#fbd500;--rosa:#f0709a;--crema:#f4efd9}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--carta) radial-gradient(#14110f1f 1px,transparent 1.4px) 0 0/7px 7px;color:var(--ink);font:14px/1.4 'Space Mono',ui-monospace,monospace;padding:14px 14px 40px;overflow-x:hidden}
+body{background:#efe1c8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");color:var(--ink);font:14px/1.4 'Space Mono',ui-monospace,monospace;padding:0 12px 40px;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 90% 60% at 30% 8%,#fffaf0aa,transparent 70%),radial-gradient(ellipse at 50% 40%,transparent 55%,#5a3d1a33)}
 main{max-width:460px;margin:auto}
-h1{font:clamp(30px,11vw,52px)/1 'Archivo Black',Impact,sans-serif;text-align:center;text-shadow:3px 3px 0 var(--giallo),6px 6px 0 var(--rosa);margin:4px 0 16px}
-/* tastini della selezione, stessi materiali della TV */
-.mobile{display:grid;grid-template-columns:repeat(6,1fr);gap:10px 8px}
-.pezzo{grid-column:span 2;min-width:0;min-height:66px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px;background:var(--giallo);border:2px solid var(--ink);border-radius:12px;box-shadow:0 5px 0 var(--ink);cursor:pointer}
-.pezzo::before{content:"";width:9px;height:9px;flex:none;border-radius:50%;background:#5b4a10;border:1.5px solid var(--ink)}
-.pezzo span{flex:1;width:100%;display:flex;flex-direction:column;justify-content:center;background:var(--ink);color:var(--crema);border-radius:7px;font:700 10px/1.25 'Space Mono',monospace;padding:4px 2px}
-.pezzo small{display:block;font:400 8px/1.3 'Space Mono',monospace;color:var(--giallo)}
-.pezzo:active,.pezzo.ora{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
-.pezzo.ora::before{background:#ff3b1f;box-shadow:0 0 8px 2px #ff3b1f}
-/* TV sferica */
-.tv{grid-column:1/-1;grid-row:3;margin-top:34px;position:relative}
-.sfera{position:relative;width:100%;max-width:370px;aspect-ratio:1;margin:auto;border-radius:50%;background:radial-gradient(circle at 34% 24%,#fff3a0,var(--giallo) 45%,#c99c00 100%);box-shadow:inset -10px -14px 30px #0002}
-.antenna{z-index:2;position:absolute;right:13%;top:-9%;width:4px;height:27%;background:linear-gradient(90deg,#eee,#777);transform:rotate(38deg);border-radius:2px}
-.antenna::before{content:"";position:absolute;top:-6px;left:-4px;width:12px;height:11px;border-radius:4px;background:var(--giallo);border:1px solid #888}
-.visiera{position:absolute;left:2.5%;right:2.5%;top:12%;bottom:11%;border-radius:36% / 40%;background:linear-gradient(150deg,#3a3a3d,#050506 20%)}
-/* niente sopra il video: YouTube non ammette sovrapposizioni */
-.schermo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(200px,70%);height:max(200px,54%);background:#050506;z-index:1;clip-path:url(#curvo)}
-/* vetro bombato sopra il video: sfuma i bordi nella visiera (i clic passano sotto) */
-.schermo::after{content:"";position:absolute;inset:-1px;pointer-events:none;z-index:2;border-radius:10%/12%;
- background:radial-gradient(ellipse 60% 30% at 32% 14%,#ffffff1c,transparent 70%),repeating-linear-gradient(transparent 0 2px,#0000002e 2px 3px),radial-gradient(ellipse at center,transparent 58%,#050506b0 82%,#050506 100%);
- box-shadow:inset 0 0 22px 12px #050506}
+button,input{touch-action:manipulation;-webkit-tap-highlight-color:transparent;font-family:'Space Mono',monospace;color:var(--ink)}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #1f4fd8;outline-offset:3px}
+#scena{height:100vh;height:100svh;min-height:640px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:8px 0 12px}
+#scena h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* tasti: plastica fotografata (img/), testo vivo sopra */
+.pezzo,.tasti button,form button{border:0;background:url(img/tasto-crema.webp) center/100% 100% no-repeat;filter:drop-shadow(0 4px 3px #3a250c55);transition:transform .06s}
+.pezzo:active,.tasti button:active,form button:active{transform:translateY(3px);filter:drop-shadow(0 1px 1px #3a250c55) brightness(.94)}
+.mobile{display:grid;grid-template-columns:repeat(6,1fr);gap:4px 5px}
+.pezzo{min-width:0;height:58px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:3px 4px 13px;background-image:url(img/tasto-giallo.webp)}
+.pezzo small{font:400 12px/1 'Archivo Black',sans-serif}
+.pezzo span{flex:1;width:100%;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(#0b0908,#221d19);color:var(--crema);border-radius:4px;box-shadow:inset 0 1px 3px #000,0 1px 0 #fff7;font:600 12px/.95 'Barlow Condensed','Arial Narrow',sans-serif;text-align:center}
+.pezzo.ora{background-image:url(img/tasto-rosa.webp);transform:translateY(2px)}
+/* la TV: un rendering 3D (img/tv.webp) con video e orologio nelle sue aperture */
+.tv{grid-column:1/-1;grid-row:2;--h:clamp(348px,54svh,500px)}
+.sfera{position:relative;width:min(100%,calc(var(--h) * .828));aspect-ratio:1080/1305;margin:auto;container-type:inline-size}
+.scocca{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 14px 12px #3a250c55);user-select:none;pointer-events:none}
+.schermo{position:absolute;left:50%;top:51%;transform:translate(-50%,-50%);width:max(200px,75%);height:max(200px,50%);background:#050506;z-index:1;clip-path:url(#curvo)}
+.schermo::after{content:"";position:absolute;inset:-1px;pointer-events:none;z-index:2;border-radius:10%/12%;background:radial-gradient(ellipse 60% 30% at 32% 14%,#ffffff22,transparent 70%),repeating-linear-gradient(transparent 0 2px,#0000002e 2px 3px),radial-gradient(ellipse at center,transparent 58%,#050506b0 82%,#050506 100%);box-shadow:inset 0 0 22px 12px #050506}
 .spento{position:absolute;inset:0;width:100%;height:100%;border-radius:12%/14%;background:#111}
 .spento[hidden]{display:none}
 .schermo iframe{width:100%;height:100%;border:0;display:block}
-.base{position:relative;width:82%;max-width:300px;margin:-12px auto 0;background:var(--giallo);border-radius:6px 6px 10px 10px;padding:8px;box-shadow:0 8px 0 #0003}
-.plancia{display:flex;align-items:center;justify-content:space-between;background:var(--ink);color:var(--crema);border-radius:4px;padding:7px 14px;font-size:9px;text-align:center}
-.pomello{width:28px;height:28px;border-radius:50%;background:radial-gradient(#666,#111 60%,#999 64%,#222)}
-.palette{display:flex;gap:4px;font:24px/1 'Archivo Black',sans-serif}
-.palette b{background:linear-gradient(#55555a 49%,#111 50%,#44444a 52%);padding:6px 7px;border-radius:3px;font-weight:400}
+.palette{position:absolute;left:50%;top:90.8%;transform:translate(-50%,-50%);display:flex;gap:3px;color:var(--crema);font:5.4cqw/1 'Archivo Black',sans-serif}
+.palette b{font-weight:400;padding:.18em .28em;border-radius:3px;background:linear-gradient(#515156 49%,#0c0c0d 50%,#3a3a3f 52%);box-shadow:inset 0 0 0 1px #0006,0 1px 2px #000}
 /* cassetta */
-.cassetta{margin:22px 0 4px;width:100%;display:block;overflow:visible}
+.cassetta{display:block;flex:1 1 0;min-height:0;height:0;width:100%;max-height:300px;overflow:visible;filter:drop-shadow(0 10px 8px #3a250c55)}
 .gira{transform-box:fill-box;transform-origin:center;animation:g 2s linear infinite;animation-play-state:paused}
 .suona .gira{animation-play-state:running}
 @keyframes g{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.gira{animation:none}}
-.tasti{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:10px}
-.tasti button,form button{font:700 15px 'Space Mono',monospace;background:var(--crema);color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:11px 4px;box-shadow:0 5px 0 var(--ink);cursor:pointer}
-.tasti button:active,.tasti button.giu,form button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
-.tasti button.giu{background:var(--giallo)}
-form{display:flex;gap:6px;margin-top:20px}
-input{flex:1;min-width:0;font:16px 'Space Mono',monospace;padding:10px;border-radius:6px;border:2px solid var(--ink);background:#fff9;color:inherit}
-#msg{min-height:1.4em;margin:8px 0}
-ol{padding-left:2em}
-li{padding:6px 0;border-bottom:2px dotted #0003;cursor:pointer}
-li.ora{background:var(--giallo)}
-li b{float:right;padding:0 8px;font-weight:400}
-@media(min-width:760px){
- main{max-width:800px}
- .mobile{grid-template-columns:140px 1fr 1fr 140px;grid-template-rows:auto auto auto;align-items:center;gap:16px}
- .pezzo{grid-column:auto;width:140px;justify-self:center}
- .tv{grid-column:2/4;grid-row:2/4;margin-top:20px}
- .pezzo:nth-of-type(1){grid-area:1/2}.pezzo:nth-of-type(2){grid-area:1/3}
- .pezzo:nth-of-type(3){grid-area:2/1}.pezzo:nth-of-type(4){grid-area:3/1}
- .pezzo:nth-of-type(5){grid-area:2/4}.pezzo:nth-of-type(6){grid-area:3/4}
- .cassetta,.tasti,form,#msg,ol{max-width:460px;margin-left:auto;margin-right:auto}
-}
-/* tutto in una schermata: sotto restano link e scaletta */
-body{padding:0 12px 40px}
-#scena{height:100vh;height:100svh;min-height:590px;display:flex;flex-direction:column;gap:8px;padding:8px 0 12px}
-#scena h1{font-size:clamp(26px,min(9vw,5.5svh),48px);margin:0}
-#scena .mobile{grid-template-columns:repeat(6,1fr);gap:12px 5px;flex:none}
-#scena .pezzo{grid-column:auto;min-height:0;height:50px;gap:2px;padding:3px 2px;border-radius:9px;box-shadow:0 4px 0 var(--ink)}
-#scena .pezzo::before{display:none}
-#scena .pezzo small{font:400 15px/1 'Archivo Black',sans-serif;color:var(--ink)}
-#scena .pezzo span{width:100%;flex:1;overflow:hidden;border-radius:5px;font-size:8px;line-height:1.1;padding:1px}
-#scena .pezzo:active,#scena .pezzo.ora{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
-#scena .pezzo.ora{background:var(--rosa)}
-/* la TV torna una sfera */
-#scena .tv{grid-row:2;margin-top:4px;--h:clamp(270px,47svh,370px)}
-#scena .sfera{width:min(100%,var(--h));max-width:none}
-#scena .antenna{top:-5%;height:24%;right:11%}
-#scena .base{margin-top:-12px;padding:5px;max-width:250px}
-#scena .plancia{padding:3px 12px}
-#scena .pomello{width:20px;height:20px}
-#scena .palette{font-size:16px}
-#scena .palette b{padding:3px 5px}
-#scena .cassetta{flex:1 1 0;min-height:0;height:0;margin:2px 0;max-width:none;overflow:visible}
-#scena .tasti{margin:0;flex:none;width:100%}
-#scena .tasti button{padding:8px 4px}
-@media(min-width:760px){
- main{max-width:860px}
- #scena .tasti{align-self:center;max-width:460px}
- #scena .mobile{grid-template-columns:110px 1fr 110px;grid-template-rows:repeat(3,1fr);gap:12px 24px}
- #scena .tv{grid-area:1/2/4/3;margin:10px 0 0;--h:clamp(280px,53svh,450px)}
- #scena .pezzo{width:100%;height:76px;align-self:center}
- #scena .pezzo small{font-size:20px}
- #scena .pezzo span{font-size:11px}
- #scena .pezzo:nth-of-type(1){grid-area:1/1}#scena .pezzo:nth-of-type(2){grid-area:2/1}#scena .pezzo:nth-of-type(3){grid-area:3/1}
- #scena .pezzo:nth-of-type(4){grid-area:1/3}#scena .pezzo:nth-of-type(5){grid-area:2/3}#scena .pezzo:nth-of-type(6){grid-area:3/3}
-}
-/* revisione */
-button,input{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:3px solid #1f4fd8;outline-offset:3px}
-#scena .pezzo{height:54px}
-#scena .pezzo span{font:600 12.5px/1 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.01em}
-#scena .schermo{width:max(200px,80%)}
-#scena .antenna{top:-2%;height:20%;right:12%}
-#scena .cassetta{max-height:320px}
-#scena{justify-content:space-between}
-#scena .tasti button{display:grid;place-items:center;height:46px;padding:0;color:var(--ink)}
-.tasti svg{width:22px;height:22px;fill:currentColor}
-form{margin-top:16px}
-form button{padding:11px 14px;background:var(--giallo)}
-input{background:#fffaf0}
+.tasti{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.tasti button{display:grid;place-items:center;height:52px;padding-bottom:10px;font-weight:700;font-size:15px}
+.tasti button.giu{background-image:url(img/tasto-giallo.webp);transform:translateY(2px)}
+.tasti svg{width:20px;height:20px;fill:currentColor}
+/* link e scaletta */
+form{display:flex;gap:8px;margin-top:18px}
+input{flex:1;min-width:0;font-size:16px;padding:10px;border:0;border-radius:8px;background:#fffaf0;box-shadow:inset 0 2px 5px #3a250c55,0 1px 0 #fff}
 input::placeholder{color:#6b5f50;opacity:1}
+form button{font-weight:700;font-size:15px;padding:8px 14px 16px;background-image:url(img/tasto-giallo.webp)}
+#msg{min-height:1.4em;margin:8px 0}
 #msg:empty{display:none}
-ol{list-style:none;padding:0;margin-top:14px;counter-reset:n}
-li{display:flex;align-items:center;padding:0;counter-increment:n;border-bottom:2px dotted #0004}
+ol{list-style:none;margin-top:14px;counter-reset:n}
+li{display:flex;align-items:center;counter-increment:n;border-bottom:2px dotted #0004}
 li::before{content:counter(n);width:30px;text-align:center;font:400 14px 'Archivo Black',sans-serif}
-.voce,.via{background:none;border:0;color:inherit;font:14px/1.3 'Space Mono',monospace;min-height:46px;cursor:pointer}
+li.ora{background:var(--rosa)}
+.voce,.via{background:none;border:0;font-size:14px;line-height:1.3;min-height:46px}
 .voce{flex:1;min-width:0;text-align:left;padding:8px 0}
 .via{width:46px;font-size:22px}
-li.ora{background:var(--rosa)}
 @media(min-width:760px){
- #scena{justify-content:center;gap:12px}
- #scena .pezzo{height:80px}
- #scena .pezzo span{font-size:17px}
+ main{max-width:900px}
+ #scena{justify-content:center;gap:10px}
+ .mobile{grid-template-columns:130px 1fr 130px;grid-template-rows:repeat(3,1fr);gap:12px 24px;align-items:center}
+ .tv{grid-area:1/2/4/3;--h:clamp(360px,60svh,560px)}
+ .pezzo{height:92px;width:100%;padding:7px 9px 22px}
+ .pezzo small{font-size:18px}
+ .pezzo span{font-size:17px}
+ .pezzo:nth-of-type(1){grid-area:1/1}.pezzo:nth-of-type(2){grid-area:2/1}.pezzo:nth-of-type(3){grid-area:3/1}
+ .pezzo:nth-of-type(4){grid-area:1/3}.pezzo:nth-of-type(5){grid-area:2/3}.pezzo:nth-of-type(6){grid-area:3/3}
+ .cassetta{max-width:460px;margin:auto}
+ .tasti,form,#msg,ol{width:100%;max-width:460px;margin-left:auto;margin-right:auto}
 }
-/* telefono in orizzontale: TV a sinistra, cassetta e comandi a destra */
+@media(max-height:650px) and (orientation:portrait){#scena{min-height:590px}.tv{--h:322px}.pezzo{height:52px;padding-bottom:12px}.tasti button{height:46px}}
+/* telefono in orizzontale: TV a sinistra, il resto a destra */
 @media(orientation:landscape) and (max-height:520px){
  main{max-width:900px}
- #scena{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;gap:8px 22px;min-height:340px}
- #scena .mobile{grid-area:1/1/3/2;grid-template-columns:repeat(6,1fr);grid-template-rows:auto 1fr;gap:8px 5px;align-self:center}
- #scena .mobile .pezzo:nth-of-type(n){grid-area:auto;height:48px}
- #scena .pezzo small{font-size:12px}
- #scena .pezzo span{font-size:11.5px;line-height:.95}
- #scena .sfera{aspect-ratio:auto;height:var(--h);width:min(100%,calc(var(--h) * 1.2))}
- #scena .mobile .tv{grid-area:2/1/3/-1;margin:0;--h:clamp(226px,64svh,330px)}
- #scena .cassetta{grid-area:1/2;height:100%;max-height:none}
- #scena .tasti{grid-area:2/2;max-width:none}
+ #scena{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;gap:8px 20px;min-height:360px}
+ #scena .mobile{display:contents}
+ #scena .tv{grid-area:1/1/4/2;align-self:center;--h:clamp(340px,96svh,460px)}
+ #scena .mobile .pezzo{grid-row:1;grid-column:2;height:52px;width:calc((100% - 25px)/6);justify-self:start;margin-left:calc((100% - 25px)/6 * var(--i) + var(--i) * 5px);padding:3px 3px 12px}
+ #scena .pezzo small{font-size:11px}
+ #scena .pezzo span{font-size:10.5px}
+ #scena .cassetta{grid-area:2/2;height:100%;max-height:none}
+ #scena .tasti{grid-area:3/2;max-width:none}
 }
-#scena h1.nascosto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>
 </head>
 <body>
@@ -179,36 +123,31 @@ li.ora{background:var(--rosa)}
 <div class="tv">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="curvo" clipPathUnits="objectBoundingBox"><path d="M.07 .06Q.5 -.035 .93 .06Q.975 .075 .98 .12Q1.025 .5 .98 .88Q.975 .925 .93 .94Q.5 1.035 .07 .94Q.025 .925 .02 .88Q-.025 .5 .02 .12Q.025 .075 .07 .06Z"/></clipPath></svg>
   <div class="sfera">
-    <span class="antenna"></span>
-    <div class="visiera"></div>
+    <img class="scocca" src="img/tv.webp" width="960" height="1160" alt="">
     <div class="schermo"><div id="player"></div><canvas class="spento" id="spento" width="240" height="200" aria-hidden="true"></canvas></div>
+    <div class="palette" aria-hidden="true"><b id="ore">00</b><b id="min">00</b></div>
   </div>
-  <div class="base"><div class="plancia" aria-hidden="true"><i class="pomello"></i><div class="palette"><b id="ore">00</b><b id="min">00</b></div><i class="pomello"></i></div></div>
 </div>
 </div>
 
 
 <svg class="cassetta" id="cassetta" viewBox="0 0 400 260" role="img" aria-label="Musicassetta">
-  <defs><pattern id="retino" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#14110f" opacity=".35"/></pattern></defs>
-  <circle cx="200" cy="130" r="145" fill="#fbd500"/><circle cx="200" cy="130" r="145" fill="url(#retino)"/>
-  <g stroke="#fbd500" stroke-width="5" stroke-linecap="round"><path d="M372 2l-6 26M396 14l-20 18M4 240l24-4M18 262l16-16"/></g>
-  <rect x="6" y="14" width="388" height="236" rx="14" fill="#1d1b1a" stroke="#6b6764" stroke-width="3"/>
-  <rect x="26" y="30" width="348" height="164" rx="7" fill="#d9d6cf"/>
-  <rect id="fascia" x="26" y="30" width="348" height="50" rx="7" fill="#fbd500"/>
+  <defs>
+    <radialGradient id="nastro"><stop offset=".55" stop-color="#2a150e"/><stop offset=".8" stop-color="#5c3424"/><stop offset=".97" stop-color="#40231a"/><stop offset="1" stop-color="#1c0e09"/></radialGradient>
+    <linearGradient id="vetro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".3" stop-color="#fff" stop-opacity=".03"/><stop offset=".45" stop-color="#fff" stop-opacity=".12"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="f"><rect x="74" y="92" width="252" height="68" rx="9"/></clipPath>
+  </defs>
+  <image href="img/cassetta.webp" width="400" height="260"/>
+  <rect id="fascia" x="27" y="31" width="346" height="48" rx="6" fill="#fbd500" style="mix-blend-mode:multiply"/>
   <text id="etichetta" x="38" y="62" font-size="20" font-family="Permanent Marker,cursive" fill="#14110f">Scegli un pezzo</text>
-  <path d="M30 96h40M30 104h40M30 112h40M330 96h40M330 104h40M330 112h40" stroke="#14110f" stroke-width="2"/>
-  <rect x="72" y="90" width="256" height="72" rx="10" fill="#14110f"/>
-  <clipPath id="f"><rect x="72" y="90" width="256" height="72" rx="10"/></clipPath>
-  <g clip-path="url(#f)"><circle id="sx" cx="118" cy="126" r="55" fill="#5a3a2c"/><circle id="dx" cx="282" cy="126" r="24" fill="#5a3a2c"/></g>
-  <rect x="160" y="103" width="80" height="46" rx="4" fill="#3b3836"/><path d="M168 126h64M176 119v14M188 122v8M200 116v20M212 122v8M224 119v14" stroke="#d9d6cf" stroke-width="1.5"/>
-  <g class="gira"><circle cx="118" cy="126" r="24" fill="#f4efd9"/><circle cx="118" cy="126" r="15" fill="#fbd500"/><circle cx="118" cy="126" r="16" fill="none" stroke="#14110f" stroke-width="6" stroke-dasharray="5 11.7"/></g>
-  <g class="gira"><circle cx="282" cy="126" r="24" fill="#f4efd9"/><circle cx="282" cy="126" r="15" fill="#fbd500"/><circle cx="282" cy="126" r="16" fill="none" stroke="#14110f" stroke-width="6" stroke-dasharray="5 11.7"/></g>
-  <rect x="110" y="167" width="256" height="22" rx="3" fill="#14110f"/>
+  <g clip-path="url(#f)">
+    <circle id="sx" cx="118" cy="126" r="55" fill="url(#nastro)"/><circle id="dx" cx="282" cy="126" r="24" fill="url(#nastro)"/>
+    <rect x="168" y="106" width="64" height="40" rx="4" fill="#fff" fill-opacity=".07" stroke="#fff" stroke-opacity=".18"/><path d="M174 126h52M181 120v12M191 122v8M200 118v16M210 122v8M219 120v12" stroke="#d9d6cf" stroke-opacity=".7"/>
+    <image class="gira" href="img/bobina.webp" x="94" y="102" width="48" height="48"/><image class="gira" href="img/bobina.webp" x="258" y="102" width="48" height="48"/>
+    <rect x="74" y="92" width="252" height="68" fill="url(#vetro)"/>
+  </g>
   <text id="striscia" x="238" y="183" text-anchor="middle" font-size="15" font-family="Permanent Marker,cursive" fill="#fbd500">un mixtape per te</text>
   <text id="lato" x="36" y="186" font-size="18" font-family="Permanent Marker,cursive" fill="#14110f">LATO A</text>
-  <path d="M86 250L102 204H298L314 250Z" fill="#48443f" stroke="#8a8580" stroke-width="2"/>
-  <g fill="#0b0a09"><circle cx="128" cy="234" r="7"/><circle cx="160" cy="226" r="6"/><circle cx="240" cy="226" r="6"/><circle cx="272" cy="234" r="7"/></g>
-  <circle cx="20" cy="28" r="6" fill="#bbb"/><path d="M16 28h8M20 24v8" stroke="#333" stroke-width="1.5"/><circle cx="380" cy="28" r="6" fill="#bbb"/><path d="M376 28h8M380 24v8" stroke="#333" stroke-width="1.5"/><circle cx="20" cy="236" r="6" fill="#bbb"/><path d="M16 236h8M20 232v8" stroke="#333" stroke-width="1.5"/><circle cx="380" cy="236" r="6" fill="#bbb"/><path d="M376 236h8M380 232v8" stroke="#333" stroke-width="1.5"/><circle cx="200" cy="214" r="6" fill="#bbb"/><path d="M196 214h8M200 210v8" stroke="#333" stroke-width="1.5"/>
 </svg>
 
 <div class="tasti">
@@ -285,7 +224,7 @@ SCELTA.forEach(([id,a,t,c],i)=>{
   const p=document.createElement('button'), s=document.createElement('small'), q=document.createElement('span');
   p.type='button'; p.className='pezzo'; s.textContent=i+1;
   q.textContent=['Enjoy the Silence','Smalltown Boy','Sweet Dreams','Blue Monday','Take On Me','Video Star'][i];
-  p.append(s,q); p.title=a+' - '+t; p.setAttribute('aria-label',p.title);
+  p.append(s,q); p.style.setProperty('--i',i); p.title=a+' - '+t; p.setAttribute('aria-label',p.title);
   p.onclick=()=>{clack();lato='A';suona(i)};
   $('mobile').append(p);
 });

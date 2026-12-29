@@ -14,7 +14,7 @@ Si tocca uno dei sei tastini e parte il brano. I tasti sotto la cassetta mettono
 
 ## Com'è fatto
 
-Una pagina web in HTML, CSS e JavaScript. La cassetta è disegnata in SVG, il monoscopio a TV spenta su canvas. I video passano dal player ufficiale di YouTube (serve la connessione). Manifest e icone permettono di installarlo come app. Il contatore delle visite è [GoatCounter](https://www.goatcounter.com/), senza cookie.
+Una pagina web in HTML, CSS e JavaScript. TV, cassetta, bobine e tasti sono modellati in 3D e fotografati con Blender (gli script sono in `3d/`, le immagini in `img/`). Scritte, nastro e orologio restano vivi sopra le immagini, in HTML e SVG; il monoscopio a TV spenta è su canvas. I video passano dal player ufficiale di YouTube (serve la connessione). Manifest e icone permettono di installarlo come app. Il contatore delle visite è [GoatCounter](https://www.goatcounter.com/), senza cookie.
 
 ## La filosofia
 
