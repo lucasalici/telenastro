@@ -8,6 +8,8 @@ Un jukebox retrofuturistico da ascoltare dal telefono o dal computer. La TV sfer
 
 **[Apri Telenastro](https://lucasalici.github.io/telenastro/)**
 
+Versione 0.90
+
 ## Come si usa
 
 Si tocca uno dei sei tastini e parte il brano. I tasti sotto la cassetta mettono in pausa, fermano e cambiano pezzo. Si può incollare un link di YouTube per registrarlo sul lato B: resta salvato solo nel browser di chi lo aggiunge.
