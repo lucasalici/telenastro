@@ -31,8 +31,7 @@
 <meta name="twitter:title" content="Telenastro">
 <meta name="twitter:description" content="Un jukebox con una piccola TV sferica, una musicassetta che gira e musica da YouTube.">
 <meta name="twitter:image" content="https://lucasalici.github.io/telenastro/og-image.png">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@600&family=Permanent+Marker&family=Space+Mono&display=swap">
+<link href="fonts/fonts.css" rel="stylesheet">
 <style>
 :root{--ink:#14110f;--carta:#f3e6cf;--giallo:#fbd500;--rosa:#f0709a;--crema:#f4efd9}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -114,6 +113,7 @@ li.ora{background:var(--rosa)}
  #scena .tasti{grid-area:3/2;max-width:none}
 }
 </style>
+<style>.firma{margin:10px 0 0;font-size:13px;line-height:1.4;text-align:center;flex:none}.firma a{color:inherit;text-decoration:underline;text-underline-offset:2px;padding:8px 4px}.firma{padding-bottom:16px;width:100%}</style>
 </head>
 <body>
 <main>
@@ -166,6 +166,7 @@ li.ora{background:var(--rosa)}
 </form>
 <p id="msg" role="status"></p>
 <ol id="lista" aria-label="Scaletta"></ol>
+<p class="firma">Un progetto di <a href="https://www.lucasalici.it/">Luca Salici</a></p>
 </main>
 
 <script>
